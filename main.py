@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -25,6 +25,33 @@ def end(size, lights, device):
     return render_template(
         'end.html',
         result=result_calculate(int(size), int(lights), int(device))
+    )
+
+@app.route('/form')
+def form():
+    return render_template('form.html')
+
+@app.route('/submit', methods=['POST'])
+def submit_form():
+    name = request.form['name']
+    email = request.form['email']
+    address = request.form['address']
+    date = request.form['date']
+
+    # GUARDAR EN TXT
+    with open('form.txt', 'a') as f:
+        f.write(f"Nombre: {name}\n")
+        f.write(f"Email: {email}\n")
+        f.write(f"Dirección: {address}\n")
+        f.write(f"Fecha: {date}\n")
+        f.write("------\n")
+
+    return render_template(
+        'form_result.html',
+        name=name,
+        email=email,
+        address=address,
+        date=date
     )
 
 app.run(debug=True)

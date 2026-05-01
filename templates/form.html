@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>Formulario</h1>
+  </header>
+
+  <main>
+
+    <form action="{{ url_for('submit_form') }}" method="post" class="form">
+
+      <label>Nombre</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Dirección</label>
+      <input type="text" name="address" required>
+
+      <label>Fecha</label>
+      <input type="date" name="date" required>
+
+      <button type="submit">Enviar</button>
+
+    </form>
+
+  </main>
+</body>
+
+</html>
